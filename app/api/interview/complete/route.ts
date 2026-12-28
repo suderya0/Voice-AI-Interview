@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { InterviewModel } from '@/models/interview';
-import { GeminiService } from '@/services/gemini';
+import { GrokService } from '@/services/grok';
 import { UserProfileModel } from '@/models/user';
 import { logger } from '@/utils/logger';
 
@@ -36,14 +36,13 @@ export async function POST(request: NextRequest) {
       }
 
       try {
-        // Generate feedback using Gemini
-        const geminiService = new GeminiService();
+        const grokService = new GrokService();
         
         const transcriptText = Array.isArray(transcript) 
           ? transcript.join('\n')
           : transcript;
 
-        const feedback = await geminiService.generateFeedback({
+        const feedback = await grokService.generateFeedback({
           jobTitle: jobTitle || 'Demo Interview',
           jobDescription: jobDescription || '',
           questions: questions || [],
@@ -94,8 +93,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Generate feedback using Gemini
-    const geminiService = new GeminiService();
+    const grokService = new GrokService();
     
     // Prepare transcript - convert array to string if needed
     const transcriptText = Array.isArray(interview.transcript) 
@@ -110,7 +108,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const feedback = await geminiService.generateFeedback({
+    const feedback = await grokService.generateFeedback({
       jobTitle: interview.jobTitle,
       jobDescription: interview.jobDescription || '',
       questions: interview.questions || [],

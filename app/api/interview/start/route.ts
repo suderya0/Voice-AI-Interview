@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { InterviewModel } from '@/models/interview';
-import { GeminiService } from '@/services/gemini';
+import { GrokService } from '@/services/grok';
 import { DeepgramService } from '@/services/deepgram';
 import { logger } from '@/utils/logger';
 
@@ -66,9 +66,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Initialize Gemini for interview questions
-    const geminiService = new GeminiService();
-    const initialQuestion = await geminiService.generateInterviewQuestion(
+    const grokService = new GrokService();
+    const initialQuestion = await grokService.generateInterviewQuestion(
       interview.jobTitle,
       interview.jobDescription,
       interview.difficulty

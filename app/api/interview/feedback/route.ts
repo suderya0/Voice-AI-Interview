@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { InterviewModel } from '@/models/interview';
-import { GeminiService } from '@/services/gemini';
+import { GrokService } from '@/services/grok';
 import { logger } from '@/utils/logger';
 
 /**
@@ -29,9 +29,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Generate feedback using Gemini
-    const geminiService = new GeminiService();
-    const feedback = await geminiService.generateFeedback({
+    const grokService = new GrokService();
+    const feedback = await grokService.generateFeedback({
       jobTitle: interview.jobTitle,
       jobDescription: interview.jobDescription,
       questions: interview.questions || [],

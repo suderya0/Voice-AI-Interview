@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { InterviewModel } from '@/models/interview';
-import { GeminiService } from '@/services/gemini';
+import { GrokService } from '@/services/grok';
 import { logger } from '@/utils/logger';
 
 /**
@@ -46,10 +46,10 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const gemini = new GeminiService();
+    const grok = new GrokService();
     // Use demoJobTitle if provided (for demo interviews), otherwise use interview.jobTitle
     const jobTitle = body.demoJobTitle || interview.jobTitle;
-    const nextQuestion = await gemini.generateFollowUpQuestion(
+    const nextQuestion = await grok.generateFollowUpQuestion(
       question,
       answer,
       jobTitle
